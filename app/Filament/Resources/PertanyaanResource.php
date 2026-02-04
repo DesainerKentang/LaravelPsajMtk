@@ -12,6 +12,12 @@ use Filament\Tables;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\SoftDeletingScope;
+use Filament\Forms\Components\Repeater;
+use Filament\Forms\Components\Radio;
+use Filament\Forms\Components\Hidden;
+use Filament\Notifications\Notification;
+
+
 
 class PertanyaanResource extends Resource
 {
@@ -21,20 +27,43 @@ class PertanyaanResource extends Resource
     protected static ?string $navigationIcon = 'heroicon-o-rectangle-stack';
 
     public static function form(Form $form): Form
-    {
-        return $form
-            ->schema([
-                Forms\Components\Select::make('kuis_id')
-                       ->label('Kuis')
-                       ->relationship('kuis', 'judul')
-                       ->required(),
+{
+    return $form
+        ->schema([
+            Forms\Components\Select::make('kuis_id')
+                ->label('Kuis')
+                ->relationship('kuis', 'judul')
+                ->required(),
 
-                Forms\Components\Textarea::make('pertanyaan')
-                       ->label('Pertanyaan')
-                       ->required()
-                       ->columnSpanFull(),
-            ]);
-    }
+            Forms\Components\Textarea::make('pertanyaan')
+                ->label('Pertanyaan')
+                ->required()
+                ->columnSpanFull(),
+
+            Repeater::make('pilihanJawaban')
+                ->label('Pilihan Jawaban')
+                ->relationship()
+                ->schema([
+                    Forms\Components\TextInput::make('jawaban')
+                        ->label('Jawaban')
+                        ->required(),
+
+                    Forms\Components\Radio::make('benar')
+                        ->label('Jawaban Benar')
+                        ->options([
+                            1 => 'Benar',
+                            0 => 'Salah',
+                        ])
+                        ->default(0)
+                        ->required(),
+                ])
+                ->minItems(4)
+                ->maxItems(4)
+                ->columnSpanFull()
+                ->required(),
+        ]);
+}
+
 
     public static function table(Table $table): Table
     {

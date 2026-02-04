@@ -1,4 +1,5 @@
-<aside class="w-[280px] bg-white border-r-2 border-border flex flex-col">
+<aside class="fixed top-0 left-0 w-[280px] h-screen bg-white border-r-2 border-border flex flex-col">
+
 
     <!-- LOGO -->
     <div class="px-6 py-7 pb-5">
@@ -13,75 +14,61 @@
         <!-- MAIN -->
         <div class="mb-6">
             <p class="text-[11px] tracking-wider mb-2.5 text-[#1e1e1e] opacity-60">MAIN</p>
-            <a href="{{ url('/dashboard') }}" class="menu-item flex items-center gap-3 h-11 px-3 rounded-xl text-base font-normal text-[rgba(30,30,30,0.5)] cursor-pointer transition-all duration-200 hover:bg-gray-50">
-                <img src="{{ asset('assets/icons/sidebar/dashboard-outline.svg') }}" class="icon outline w-[15px] h-auto opacity-50" alt="Dashboard" />
-                <img src="{{ asset('assets/icons/sidebar/dashboard-fill.svg') }}" class="icon fill w-[15px] h-auto opacity-100 hidden" alt="Dashboard" />
-                <span class="menu-text">Dashboard</span>
+
+            <a href="{{ url('/dashboard') }}"
+            class="menu-item flex items-center gap-3 h-11 px-3 rounded-xl text-base font-normal text-[rgba(30,30,30,0.5)] transition-all duration-200 hover:bg-gray-50">
+                <i class="ph-fill ph-house text-[22px]"></i>
+                <span>Dashboard</span>
             </a>
         </div>
+
 
         <!-- LEARNING ACTIVITY -->
         <div class="mb-6">
             <p class="text-[11px] tracking-wider mb-2.5 text-[#1e1e1e] opacity-60">LEARNING ACTIVITY</p>
 
-            <a href="{{ url('/dashboard/mapel') }}" class="menu-item flex items-center gap-3 h-11 px-3 rounded-xl text-base font-normal text-[rgba(30,30,30,0.5)] cursor-pointer transition-all duration-200 hover:bg-gray-50">
-                <img src="{{ asset('assets/icons/sidebar/mapel-outline.svg') }}" class="icon outline w-[15px] h-auto opacity-50" alt="Mata Pelajaran" />
-                <img src="{{ asset('assets/icons/sidebar/mapel-fill.svg') }}" class="icon fill w-[15px] h-auto opacity-100 hidden" alt="Mata Pelajaran" />
-                <span class="menu-text">Mata Pelajaran</span>
+            <a href="{{ url('/dashboard/mapel') }}"
+            class="menu-item flex items-center gap-3 h-11 px-3 rounded-xl text-base font-normal text-[rgba(30,30,30,0.5)] transition-all duration-200 hover:bg-gray-50">
+                <i class="ph-fill ph-book-open text-[22px]"></i>
+                <span>Mata Pelajaran</span>
             </a>
 
-            <a href="{{ url('/dashboard/tugas') }}" class="menu-item flex items-center gap-3 h-11 px-3 rounded-xl text-base font-normal text-[rgba(30,30,30,0.5)] cursor-pointer transition-all duration-200 hover:bg-gray-50">
-                <img src="{{ asset('assets/icons/sidebar/tugas-outline.svg') }}" class="icon outline w-[15px] h-auto opacity-50" alt="Tugas" />
-                <img src="{{ asset('assets/icons/sidebar/tugas-fill.svg') }}" class="icon fill w-[15px] h-auto opacity-100 hidden" alt="Tugas" />
-                <span class="menu-text">Tugas</span>
-            </a>
-
-            <a href="{{ url('/dashboard/evaluasi') }}" class="menu-item flex items-center gap-3 h-11 px-3 rounded-xl text-base font-normal text-[rgba(30,30,30,0.5)] cursor-pointer transition-all duration-200 hover:bg-gray-50">
-                <img src="{{ asset('assets/icons/sidebar/evaluasi-outline.svg') }}" class="icon outline w-[15px] h-auto opacity-50" alt="Evaluasi" />
-                <img src="{{ asset('assets/icons/sidebar/evaluasi-fill.svg') }}" class="icon fill w-[15px] h-auto opacity-100 hidden" alt="Evaluasi" />
-                <span class="menu-text">Evaluasi</span>
-            </a>
-
-            <a href="{{ url('/dashboard/progress') }}" class="menu-item flex items-center gap-3 h-11 px-3 rounded-xl text-base font-normal text-[rgba(30,30,30,0.5)] cursor-pointer transition-all duration-200 hover:bg-gray-50">
-                <img src="{{ asset('assets/icons/sidebar/progress-outline.svg') }}" class="icon outline w-[15px] h-auto opacity-50" alt="Progress" />
-                <img src="{{ asset('assets/icons/sidebar/progress-fill.svg') }}" class="icon fill w-[15px] h-auto opacity-100 hidden" alt="Progress" />
-                <span class="menu-text">Progress</span>
-            </a>
-
-            <a href="{{ url('/dashboard/riwayat') }}" class="menu-item flex items-center gap-3 h-11 px-3 rounded-xl text-base font-normal text-[rgba(30,30,30,0.5)] cursor-pointer transition-all duration-200 hover:bg-gray-50">
-                <img src="{{ asset('assets/icons/sidebar/riwayat-outline.svg') }}" class="icon outline w-[15px] h-auto opacity-50" alt="Riwayat" />
-                <img src="{{ asset('assets/icons/sidebar/riwayat-fill.svg') }}" class="icon fill w-[15px] h-auto opacity-100 hidden" alt="Riwayat" />
-                <span class="menu-text">Riwayat Belajar</span>
+            <a href="{{ url('/dashboard/tugas') }}"
+            class="menu-item flex items-center gap-3 h-11 px-3 rounded-xl text-base font-normal text-[rgba(30,30,30,0.5)] transition-all duration-200 hover:bg-gray-50">
+                <i class="ph-fill ph-clipboard-text text-[22px]"></i>
+                <span>Tugas</span>
             </a>
         </div>
+
 
         <!-- TOOLS -->
         <div class="mb-6">
             <p class="text-[11px] tracking-wider mb-2.5 text-[#1e1e1e] opacity-60">TOOLS</p>
 
-            <a href="{{ url('/dashboard/kalender') }}" class="menu-item flex items-center gap-3 h-11 px-3 rounded-xl text-base font-normal text-[rgba(30,30,30,0.5)] cursor-pointer transition-all duration-200 hover:bg-gray-50">
-                <img src="{{ asset('assets/icons/sidebar/kalender-outline.svg') }}" class="icon outline w-[15px] h-auto opacity-50" alt="Kalender" />
-                <img src="{{ asset('assets/icons/sidebar/kalender-fill.svg') }}" class="icon fill w-[15px] h-auto opacity-100 hidden" alt="Kalender" />
-                <span class="menu-text">Kalender</span>
+            <a href="{{ url('/dashboard/kalender') }}"
+            class="menu-item flex items-center gap-3 h-11 px-3 rounded-xl text-base font-normal text-[rgba(30,30,30,0.5)] transition-all duration-200 hover:bg-gray-50">
+                <i class="ph-fill ph-calendar text-[22px]"></i>
+                <span>Kalender</span>
             </a>
 
-            <a href="{{ url('/dashboard/setelan') }}" class="menu-item flex items-center gap-3 h-11 px-3 rounded-xl text-base font-normal text-[rgba(30,30,30,0.5)] cursor-pointer transition-all duration-200 hover:bg-gray-50">
-                <img src="{{ asset('assets/icons/sidebar/setelan-outline.svg') }}" class="icon outline w-[15px] h-auto opacity-50" alt="Setelan" />
-                <img src="{{ asset('assets/icons/sidebar/setelan-fill.svg') }}" class="icon fill w-[15px] h-auto opacity-100 hidden" alt="Setelan" />
-                <span class="menu-text">Setelan</span>
+            <a href="{{ url('/dashboard/setelan') }}"
+            class="menu-item flex items-center gap-3 h-11 px-3 rounded-xl text-base font-normal text-[rgba(30,30,30,0.5)] transition-all duration-200 hover:bg-gray-50">
+                <i class="ph-fill ph-gear text-[22px]"></i>
+                <span>Setelan</span>
             </a>
 
-            <a href="{{ url('/dashboard/help') }}" class="menu-item flex items-center gap-3 h-11 px-3 rounded-xl text-base font-normal text-[rgba(30,30,30,0.5)] cursor-pointer transition-all duration-200 hover:bg-gray-50">
-                <img src="{{ asset('assets/icons/sidebar/support-outline.svg') }}" class="icon outline w-[15px] h-auto opacity-50" alt="Support" />
-                <img src="{{ asset('assets/icons/sidebar/support-fill.svg') }}" class="icon fill w-[15px] h-auto opacity-100 hidden" alt="Support" />
-                <span class="menu-text">Help and support</span>
+            <a href="{{ url('/dashboard/help') }}"
+            class="menu-item flex items-center gap-3 h-11 px-3 rounded-xl text-base font-normal text-[rgba(30,30,30,0.5)] transition-all duration-200 hover:bg-gray-50">
+                <i class="ph-fill ph-headset text-[22px]"></i>
+                <span>Help and support</span>
             </a>
         </div>
 
     </nav>
 
     <!-- USER PROFILE CARD -->
-    <div class="m-4 w-[calc(100%-32px)] border border-border rounded-[18px] bg-white overflow-hidden">
+    <div class="mx-4 mb-6 -translate-y-3 w-[calc(100%-32px)] border border-border rounded-[18px] bg-white overflow-hidden">
+
 
         <!-- WELCOME PART -->
         <div class="p-4 border-b border-border">
@@ -93,10 +80,10 @@
             </p>
 
             <div class="flex gap-3">
-                <a href="{{ url('/dashboard/mapel') }}" class="h-[34px] px-4 text-[13px] rounded-full bg-primary text-white border-none cursor-pointer hover:bg-primary/90 transition-colors flex items-center justify-center">
+                <a href="{{ url('/dashboard/mapel') }}" class="h-[34px] px-3 text-[13px] rounded-full bg-primary text-white border-none cursor-pointer hover:bg-primary/90 transition-colors flex items-center justify-center">
                     Mulai Belajar
                 </a>
-                <a href="{{ url('/dashboard/help') }}" class="h-[34px] px-4 text-[13px] rounded-full bg-transparent border border-border cursor-pointer hover:bg-gray-50 transition-colors flex items-center justify-center">
+                <a href="{{ url('/dashboard/help') }}" class="h-[34px] px-3 text-[13px] rounded-full bg-transparent border border-border cursor-pointer hover:bg-gray-50 transition-colors flex items-center justify-center">
                     Panduan
                 </a>
             </div>

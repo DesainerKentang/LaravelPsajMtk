@@ -4,6 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
+
+    <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+    <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css">
+
     
     <title>Calcera - @yield('title', 'Dashboard')</title>
 
@@ -61,7 +65,7 @@
         @include('layouts.sidebar')
 
         <!-- MAIN CONTENT -->
-        <main class="flex-1 bg-bg-main">
+        <main class="flex-1 bg-bg-main ml-[280px]">
 
             <!-- HEADER -->
             @include('layouts.header')

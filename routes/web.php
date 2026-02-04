@@ -6,6 +6,8 @@ use App\Http\Controllers\KuisController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\MapelController;
+use App\Http\Controllers\DashboardTugasController;
+
 
 /*
 |--------------------------------------------------------------------------
@@ -44,9 +46,21 @@ Route::middleware(['auth'])->group(function () {
     |--------------------------------------------------------------------------
     */
 
+    // DETAIL TUGAS (PAKAI ID KUIS)
+    Route::get('/dashboard/tugas/{kuis}', [DashboardTugasController::class, 'show'])
+    ->name('dashboard.tugas.show');
+
+    Route::post('/dashboard/tugas/{kuis}/submit', [DashboardTugasController::class, 'submit'])
+    ->name('dashboard.tugas.submit');
     // LIST MAPEL
-Route::get('/dashboard/mapel', [MapelController::class, 'index'])
+    Route::get('/dashboard/mapel', [MapelController::class, 'index'])
     ->name('dashboard.mapel');
+
+    Route::get('/dashboard/tugas/{kuis}/hasil', [DashboardTugasController::class, 'hasil'])
+    ->name('dashboard.tugas.hasil');
+    Route::get('/kuis/{kuis}/mulai', [KuisController::class, 'mulai'])
+    ->name('kuis.mulai');
+
 
 // DETAIL MAPEL (PAKAI ID)
 Route::get('/dashboard/mapel/{id}', [MapelController::class, 'show'])
@@ -67,7 +81,8 @@ Route::post('/materi/{materi}/selesai', [MateriController::class, 'selesai'])
     | MENU DASHBOARD (STATIC UI DULU)
     |--------------------------------------------------------------------------
     */
-    Route::view('/dashboard/tugas', 'dashboard.tugas')->name('dashboard.tugas');
+    Route::get('/dashboard/tugas', [DashboardTugasController::class, 'index'])
+    ->name('dashboard.tugas');
     Route::view('/dashboard/evaluasi', 'dashboard.evaluasi')->name('dashboard.evaluasi');
     Route::view('/dashboard/progress', 'dashboard.progress')->name('dashboard.progress');
     Route::view('/dashboard/riwayat', 'dashboard.riwayat')->name('dashboard.riwayat');

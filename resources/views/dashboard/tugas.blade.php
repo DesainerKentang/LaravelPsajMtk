@@ -25,73 +25,55 @@
     <!-- Tugas Cards -->
     <div class="space-y-4">
 
-        <!-- Tugas Item 1 -->
+    @forelse ($kuis as $item)
         <div class="bg-white rounded-xl p-5 border border-border hover:shadow-md transition-all">
             <div class="flex items-start justify-between mb-3">
                 <div class="flex-1">
                     <div class="flex items-center gap-2 mb-2">
-                        <span class="px-3 py-1 bg-primary-soft text-primary text-xs rounded-full font-medium">Matematika</span>
-                        <span class="px-3 py-1 bg-yellow-100 text-yellow-800 text-xs rounded-full font-medium">Aktif</span>
+                    @php
+    $isMtk = strtolower($item->mataPelajaran->nama) === 'matematika';
+        @endphp
+
+        <span class="px-3 py-1 text-xs rounded-full font-medium
+            {{ $isMtk ? 'bg-primary-soft text-primary' : 'bg-orange-soft text-orange' }}">
+            {{ $item->mataPelajaran->nama }}
+        </span>
+
+
+                        <span class="px-3 py-1 bg-yellow-100 text-yellow-800 text-xs rounded-full font-medium">
+                            Aktif
+                        </span>
                     </div>
-                    <h3 class="text-lg font-semibold mb-1">Tugas Limit Fungsi</h3>
-                    <p class="text-sm text-text-muted">Kerjakan 10 soal tentang limit fungsi aljabar</p>
+
+                    <h3 class="text-lg font-semibold mb-1">
+                        {{ $item->judul }}
+                    </h3>
+
+                    <p class="text-sm text-text-muted">
+                        {{ $item->deskripsi ?? 'Kerjakan kuis berikut.' }}
+                    </p>
                 </div>
-                <button class="px-4 py-2 bg-primary text-white rounded-lg hover:bg-primary/90 transition-colors text-sm">
+
+                <a href="{{ route('dashboard.tugas.show', $item->id) }}"
+                class="px-4 py-2 text-white rounded-lg transition-colors text-sm
+                {{ $isMtk ? 'bg-primary hover:bg-primary/90' : 'bg-orange hover:bg-orange/90' }}">
                     Kerjakan
-                </button>
+                </a>
+
             </div>
+
             <div class="flex items-center gap-4 text-xs text-text-muted">
-                <span>📅 Deadline: 25 Feb 2026</span>
-                <span>⏰ 3 hari lagi</span>
-                <span>📊 0/10 soal</span>
+                <span>📊 {{ $item->pertanyaan()->count() }} soal</span>
             </div>
         </div>
-
-        <!-- Tugas Item 2 -->
-        <div class="bg-white rounded-xl p-5 border border-border hover:shadow-md transition-all">
-            <div class="flex items-start justify-between mb-3">
-                <div class="flex-1">
-                    <div class="flex items-center gap-2 mb-2">
-                        <span class="px-3 py-1 bg-orange-soft text-orange text-xs rounded-full font-medium">PKN</span>
-                        <span class="px-3 py-1 bg-yellow-100 text-yellow-800 text-xs rounded-full font-medium">Aktif</span>
-                    </div>
-                    <h3 class="text-lg font-semibold mb-1">Essay Pancasila</h3>
-                    <p class="text-sm text-text-muted">Tulis essay tentang implementasi nilai Pancasila</p>
-                </div>
-                <button class="px-4 py-2 bg-orange text-white rounded-lg hover:bg-orange/90 transition-colors text-sm">
-                    Kerjakan
-                </button>
-            </div>
-            <div class="flex items-center gap-4 text-xs text-text-muted">
-                <span>📅 Deadline: 28 Feb 2026</span>
-                <span>⏰ 6 hari lagi</span>
-                <span>📝 Belum dikerjakan</span>
-            </div>
+    @empty
+        <div class="text-center text-text-muted py-10">
+            Belum ada tugas tersedia.
         </div>
+    @endforelse
 
-        <!-- Tugas Item 3 - Selesai -->
-        <div class="bg-white rounded-xl p-5 border border-border opacity-75">
-            <div class="flex items-start justify-between mb-3">
-                <div class="flex-1">
-                    <div class="flex items-center gap-2 mb-2">
-                        <span class="px-3 py-1 bg-primary-soft text-primary text-xs rounded-full font-medium">Matematika</span>
-                        <span class="px-3 py-1 bg-green-100 text-green-800 text-xs rounded-full font-medium">Selesai</span>
-                    </div>
-                    <h3 class="text-lg font-semibold mb-1">Integral Tak Tentu</h3>
-                    <p class="text-sm text-text-muted">Latihan soal integral tak tentu</p>
-                </div>
-                <button class="px-4 py-2 bg-gray-200 text-gray-600 rounded-lg cursor-not-allowed text-sm">
-                    Selesai
-                </button>
-            </div>
-            <div class="flex items-center gap-4 text-xs text-text-muted">
-                <span>📅 Dikumpulkan: 20 Feb 2026</span>
-                <span>✅ 10/10 soal</span>
-                <span>🎯 Nilai: 95</span>
-            </div>
-        </div>
+</div>
 
-    </div>
 
 </div>
 @endsection
