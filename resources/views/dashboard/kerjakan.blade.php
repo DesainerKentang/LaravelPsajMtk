@@ -3,7 +3,7 @@
 @section('title', 'Kerjakan Kuis')
 
 @section('content')
-<div class="max-w-4xl mx-auto space-y-6">
+<div class="w-full space-y-6"></div>
 
     <div class="bg-white p-6 rounded-xl border border-border">
         <span class="text-sm text-text-muted">
