@@ -41,14 +41,13 @@
 
             <div class="mb-4">
                 <div class="flex justify-between text-xs text-text-muted mb-1">
-                    <span>Progress</span>
-                    <span>0%</span>
+                <span>{{ $item->progress }}%</span>
                 </div>
                 <div class="w-full h-2 bg-gray-200 rounded-full">
                     <div
                         class="h-full {{ $loop->index % 2 == 0 ? 'bg-primary' : 'bg-orange' }}
                                rounded-full"
-                        style="width: 0%">
+                        style="width: {{ $item->progress }}%">
                     </div>
                 </div>
             </div>

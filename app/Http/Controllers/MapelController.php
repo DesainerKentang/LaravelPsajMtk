@@ -8,10 +8,25 @@ use Illuminate\Support\Facades\Auth;
 
 class MapelController extends Controller
 {
-    // LIST MAPEL
+    // LIST MAPEL + PROGRESS
     public function index()
     {
-        $mapel = MataPelajaran::withCount('materi')->get();
+        $mapel = MataPelajaran::with('materi')->get()->map(function ($m) {
+
+            $totalMateri = $m->materi->count();
+
+            $materiSelesai = ProgressMateri::where('user_id', Auth::id())
+                ->whereIn('materi_id', $m->materi->pluck('id'))
+                ->where('status', 'selesai')
+                ->count();
+
+            $m->progress = $totalMateri > 0
+                ? round(($materiSelesai / $totalMateri) * 100)
+                : 0;
+
+            return $m;
+        });
+
         return view('dashboard.mapel', compact('mapel'));
     }
 
